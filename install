@@ -31,7 +31,7 @@ sudo make install
 
 # Clone sxbar if it doesn't exist
 if [ ! -d "$HOME/src/sxbar" ]; then
-    git clone https://github.com/uint23/sxwm.git "$HOME/src/sxbar"
+    git clone https://github.com/uint23/sxbar.git "$HOME/src/sxbar"
 fi
 
 # Build and install sxbar
