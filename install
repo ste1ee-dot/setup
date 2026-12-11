@@ -1,0 +1,61 @@
+#!/bin/bash
+
+# Exit if a command fails
+set -e
+
+# Get script directory
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+# Install sxwm dependencies
+sudo apt-get update
+sudo apt-get install -y \
+    xorg \
+    libxinerama-dev \
+    libxcursor-dev \
+    build-essential \
+    libfontconfig-dev \
+    libxft-dev
+
+# Create source directory
+mkdir -p "$HOME/src"
+
+# Clone sxwm if it doesn't exist
+if [ ! -d "$HOME/src/sxwm" ]; then
+    git clone https://github.com/uint23/sxwm.git "$HOME/src/sxwm"
+fi
+
+# Build and install sxwm
+cd "$HOME/src/sxwm"
+make
+sudo make install
+
+# Clone sxbar if it doesn't exist
+if [ ! -d "$HOME/src/sxbar" ]; then
+    git clone https://github.com/uint23/sxwm.git "$HOME/src/sxbar"
+fi
+
+# Build and install sxbar
+cd "$HOME/src/sxbar"
+make
+sudo make install
+
+# Configure X initialization
+printf '#!/bin/sh\nexec sxwm\n' > "$HOME/.xinitrc"
+
+# Copy sx configuration
+mkdir -p "$HOME/.config"
+cp "$SCRIPT_DIR/sxwmrc" "$HOME/.config/sxwmrc"
+cp "$SCRIPT_DIR/sxbarc" "$HOME/.config/sxbarc"
+
+# Install needed applications
+sudo apt-get update
+sudo apt-get install -y \
+    pipewire \
+    pipewire-audio \
+    pipewire-pulse \
+    wireplumber \
+    alsa-utils \
+    firefox \
+    dmenu
+
+echo "Installation complete!"
