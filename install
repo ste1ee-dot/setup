@@ -72,7 +72,9 @@ sudo apt-get install -y \
     firefox \
     dmenu \
 	feh \
-	picom
+	picom \
+	kitty
+
 sudo apt-get upgrade -y
 
 echo "Installation complete!"
