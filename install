@@ -53,8 +53,7 @@ cp "$SCRIPT_DIR/kitty.conf" "$HOME/.config/kitty"
 
 # Copy font and picture
 mkdir -p "$HOME/.local/share/fonts"
-cp "$SCRIPT_DIR/Px437_IBM_VGA_8x16.ttf"
-fc-cache -f -v
+cp "$SCRIPT_DIR/Px437_IBM_VGA_8x16.ttf" "$HOME/.local/share/fonts"
 
 mkdir -p "$HOME/Pictures"
 cp "$SCRIPT_DIR/flower_ascii.png" "$HOME/Pictures"
