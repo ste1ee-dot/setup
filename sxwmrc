@@ -1,17 +1,17 @@
 # Colour Themes:
-focused_border_colour    : #000000
-unfocused_border_colour  : #444444
+focused_border_colour    : #c0cbff
+unfocused_border_colour  : #555555
 pinned_border_colour     : #ffb000
 
 # General Options:
-gaps                    : 5
-border_width            : 3
-master_width            : 60 # Percentage of screen width
+gaps                    : 40
+border_width            : 2
+master_width            : 50 # Percentage of screen width
 resize_master_amount    : 1
 move_window_amount      : 50
 resize_window_amount    : 50
 snap_distance           : 5
-motion_throttle         : 60 # Set to screen refresh rate for smoothest motions
+motion_throttle         : 144 # Set to screen refresh rate for smoothest motions
 should_float            : "pcmanfm", "obs"
 new_win_focus           : true
 warp_cursor             : true
@@ -28,10 +28,13 @@ exec : sxbar
 mod_key : super
 
 # Application Launchers:
-bind : mod + Return : "xterm"
+bind : mod + Return : "kitty"
 bind : mod + b : "firefox"
 bind : mod + p : "dmenu_run"
 
+bind : XF86AudioRaiseVolume : "amixer set Master 5%+"
+bind : XF86AudioLowerVolume : "amixer set Master 5%-"
+bind : XF86AudioMute : "playerctl play-pause"
 # Window Management:
 call : mod + q : close_window
 call : mod + c : centre_window
@@ -93,12 +96,3 @@ workspace : mod + 4          : move 4
 workspace : mod + shift + 4  : swap 4
 workspace : mod + 5          : move 5
 workspace : mod + shift + 5  : swap 5
-workspace : mod + 6          : move 6
-workspace : mod + shift + 6  : swap 6
-workspace : mod + 7          : move 7
-workspace : mod + shift + 7  : swap 7
-workspace : mod + 8          : move 8
-workspace : mod + shift + 8  : swap 8
-workspace : mod + 9          : move 9
-workspace : mod + shift + 9  : swap 9
-
